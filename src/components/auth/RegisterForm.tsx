@@ -4,6 +4,7 @@ import Logo from '@/components/ui/Logo'
 import Button from '@/components/ui/button'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { signIn } from 'next-auth/react'
 import {
   Mail, Lock, Eye, EyeOff, User, Phone,
   PawPrint, AlertCircle, Loader2, CheckCircle2, XCircle,
@@ -101,7 +102,22 @@ export default function RegisterForm() {
         setError(data.message || 'Could not create account. Please try again.')
         return
       }
-      router.push('/verify-email')
+      if (data.emailVerificationRequired) {
+        router.push('/verify-email?sent=1')
+        return
+      }
+
+      const signInResult = await signIn('credentials', {
+        email,
+        password,
+        redirect: false,
+      })
+      if (signInResult?.error) {
+        router.push('/login')
+        return
+      }
+      router.replace('/dashboard')
+      router.refresh()
     } catch {
       setError('Something went wrong. Please try again.')
     } finally {
@@ -126,14 +142,10 @@ export default function RegisterForm() {
   }
 
   return (
-    <div
-      className="flex min-h-screen w-full items-center justify-center px-4 py-12"
-      // style={{ background: 'var(--color-bg)' }}
-    >
-      <div className="w-full max-w-104">
+    <div className="w-full max-w-lg">
 
         {/* Logo */}
-        <div className="mb-8 flex flex-col items-center text-center">
+        <div className="mb-7 flex flex-col items-center text-center">
           <Logo />
           <p className="mt-3 text-sm" style={{ color: 'var(--color-text-sub)' }}>
             Safe, reliable pet transportation across Nigeria
@@ -142,7 +154,7 @@ export default function RegisterForm() {
 
         {/* Card */}
         <div
-          className="rounded-2xl shadow-xl"
+          className="overflow-hidden rounded-3xl shadow-[0_24px_70px_rgba(20,45,34,0.12)]"
           style={{
             background: 'var(--color-surface)',
             border: '1px solid var(--color-border)',
@@ -150,10 +162,10 @@ export default function RegisterForm() {
         >
           {/* Header */}
           <div
-            className="px-6 py-5 sm:px-8"
+            className="px-6 py-6 sm:px-8"
             style={{ borderBottom: '1px solid var(--color-border)' }}
           >
-            <h1 className="text-xl font-bold" style={{ color: 'var(--color-text)' }}>
+            <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--color-text)' }}>
               Create your account
             </h1>
             <p className="mt-1 text-sm" style={{ color: 'var(--color-text-sub)' }}>
@@ -382,7 +394,7 @@ export default function RegisterForm() {
               </div>
               {confirm.length > 0 && !passwordsMatch && (
                 <p className="text-xs" style={{ color: 'var(--color-error)' }}>
-                  Passwords don't match
+                  Passwords don&apos;t match
                 </p>
               )}
             </div>
@@ -428,37 +440,6 @@ export default function RegisterForm() {
               )}
             </Button>
 
-            {/* Divider + Google (disabled) */}
-            <div className="flex items-center gap-3">
-              <div className="h-px flex-1" style={{ background: 'var(--color-border)' }} />
-              <span className="text-xs" style={{ color: 'var(--color-text-muted)' }}>or</span>
-              <div className="h-px flex-1" style={{ background: 'var(--color-border)' }} />
-            </div>
-
-            <div className="relative group">
-              <Button
-                type="button"
-                size="md"
-                variant="outline"
-                disabled
-                className="w-full justify-center gap-2 opacity-50 cursor-not-allowed"
-              >
-                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                  <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
-                  <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/>
-                  <path d="M3.964 10.707A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.707V4.961H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.039l3.007-2.332z" fill="#FBBC05"/>
-                  <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.961L3.964 6.293C4.672 4.166 6.656 3.58 9 3.58z" fill="#EA4335"/>
-                </svg>
-                Sign up with Google
-              </Button>
-              <span
-                className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity"
-                style={{ background: 'var(--color-text)', color: 'var(--color-surface)' }}
-              >
-                Coming soon
-              </span>
-            </div>
-
           </form>
 
           {/* Footer */}
@@ -476,9 +457,8 @@ export default function RegisterForm() {
         </div>
 
         <p className="mt-6 text-center text-xs" style={{ color: 'var(--color-text-muted)' }}>
-          © 2026 SafePaws Nigeria. All rights reserved.
+          &copy; 2026 SafePaws Nigeria. All rights reserved.
         </p>
-      </div>
     </div>
   )
 }

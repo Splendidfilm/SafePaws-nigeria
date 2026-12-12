@@ -1,11 +1,5 @@
-import React from 'react'
+import PetManager from '@/components/dashboard/PetManager'
 
-function page() {
-  return (
-    <div>
-      pets
-    </div>
-  )
+export default function PetsPage() {
+  return <PetManager />
 }
-
-export default page

@@ -1,132 +1,156 @@
-// "use client";
+'use client';
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ElementType } from "react";
 import {
   LayoutDashboard,
   CalendarDays,
   PawPrint,
-  HeartPulse,
-  MapPin,
-  Bell,
-  Wallet,
-  Users,
   LifeBuoy,
-  Settings,
   Car,
   Headset,
   X,
   LogOut,
+  UserCircle,
+  ShieldCheck,
+  HeartPulse,
+  Heart,
+  MapPinned,
+  Bell,
 } from "lucide-react";
+import { signOut } from "next-auth/react";
+import Logo, { SafePawsIcon } from "@/components/ui/Logo";
+import { accountRoleLabel } from "@/lib/roles";
 
 // ─── Nav structure (matches TRD §5.3 navigation spec) ────────────────────────
 
 const NAV_MAIN = [
-  { label: "Dashboard",     href: "/dashboard",               icon: LayoutDashboard, exact: true },
-  { label: "Bookings",      href: "/dashboard/bookings",      icon: CalendarDays },
-  { label: "My Pets",       href: "/dashboard/pets",          icon: PawPrint },
-  { label: "Pet Health",    href: "/dashboard/health",        icon: HeartPulse },
-  { label: "Live Tracking", href: "/dashboard/tracking",      icon: MapPin },
-  { label: "Notifications", href: "/dashboard/notifications", icon: Bell },
-  { label: "Wallet",        href: "/dashboard/wallet",        icon: Wallet },
+  { label: "Dashboard",        href: "/dashboard",               icon: LayoutDashboard, exact: true },
+  { label: "Bookings",         href: "/dashboard/bookings",      icon: CalendarDays },
+  { label: "Animals & Pets",   href: "/dashboard/pets",          icon: PawPrint },
+  { label: "Health records",   href: "/dashboard/health",        icon: HeartPulse },
+  { label: "Breeding & Cycles", href: "/dashboard/breeding",     icon: Heart },
+  { label: "Trip tracking",    href: "/dashboard/tracking",      icon: MapPinned },
+  { label: "Updates",          href: "/dashboard/notifications", icon: Bell },
 ];
 
 const NAV_SECONDARY = [
-  { label: "Handlers", href: "/dashboard/handlers", icon: Users },
-  { label: "Support",  href: "/dashboard/support",  icon: LifeBuoy },
-  { label: "Settings", href: "/dashboard/settings", icon: Settings },
+  { label: "Profile", href: "/dashboard/profile", icon: UserCircle },
+  { label: "Support", href: "/dashboard/support", icon: LifeBuoy },
 ];
+
+function SidebarLink({
+  href,
+  label,
+  icon: Icon,
+  exact = false,
+  onClose,
+  collapsed = false,
+}: {
+  href: string;
+  label: string;
+  icon: ElementType;
+  exact?: boolean;
+  onClose?: () => void;
+  collapsed?: boolean;
+}) {
+  const pathname = usePathname();
+  const active = exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+
+  return (
+    <Link
+      href={href}
+      onClick={onClose}
+      title={collapsed ? label : undefined}
+      aria-label={collapsed ? label : undefined}
+      aria-current={active ? "page" : undefined}
+      className={`group flex items-center rounded-xl py-2 text-sm transition-colors ${collapsed ? "justify-center px-2" : "gap-3 px-3"}`}
+      style={{
+        background: active ? "color-mix(in srgb, var(--color-primary) 12%, transparent)" : "transparent",
+        color: active ? "var(--color-primary)" : "var(--color-text-sub)",
+        fontWeight: active ? 600 : 500,
+      }}
+      onMouseEnter={(event) => {
+        if (!active) event.currentTarget.style.background = "var(--color-surface-raised)";
+      }}
+      onMouseLeave={(event) => {
+        if (!active) event.currentTarget.style.background = "transparent";
+      }}
+    >
+      <Icon
+        size={18}
+        strokeWidth={active ? 2.5 : 2}
+        style={{ color: active ? "var(--color-primary)" : "var(--color-text-muted)", flexShrink: 0 }}
+      />
+      {!collapsed && <span>{label}</span>}
+    </Link>
+  );
+}
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 interface SidebarProps {
   onClose?: () => void;
   isMobile?: boolean;
+  collapsed?: boolean;
+  user: { name: string; role: string };
 }
 
-export function Sidebar({ onClose, isMobile = false }: SidebarProps) {
-  const pathname = usePathname();
+export function Sidebar({ onClose, isMobile = false, collapsed = false, user }: SidebarProps) {
+  const [showSupportCard, setShowSupportCard] = useState(true);
 
-  function isActive(href: string, exact = false) {
-    if (exact) return pathname === href;
-    return pathname === href || pathname.startsWith(href + "/");
-  }
+  // Load persistent dismissal preference from localStorage
+  useEffect(() => {
+    try {
+      const dismissed = localStorage.getItem("safepaws_dismiss_support_card");
+      if (dismissed === "true") {
+        setShowSupportCard(false);
+      }
+    } catch {
+      // Ignore localStorage availability errors
+    }
+  }, []);
 
-  function NavLink({
-    href,
-    label,
-    icon: Icon,
-    exact = false,
-  }: {
-    href: string;
-    label: string;
-    icon: React.ElementType;
-    exact?: boolean;
-  }) {
-    const active = isActive(href, exact);
-    return (
-      <Link
-        href={href}
-        onClick={onClose}
-        className="flex items-center gap-3 px-3 py-2.5 rounded-[--radius-sm] text-sm transition-colors group"
-        style={{
-          background: active ? "color-mix(in srgb, var(--color-primary) 12%, transparent)" : "transparent",
-          color: active ? "var(--color-primary)" : "var(--color-text-sub)",
-          fontWeight: active ? 600 : 500,
-        }}
-        onMouseEnter={(e) => {
-          if (!active) {
-            (e.currentTarget as HTMLElement).style.background =
-              "var(--color-surface-raised)";
-          }
-        }}
-        onMouseLeave={(e) => {
-          if (!active) {
-            (e.currentTarget as HTMLElement).style.background = "transparent";
-          }
-        }}
-      >
-        <Icon
-          size={18}
-          strokeWidth={active ? 2.5 : 2}
-          style={{
-            color: active ? "var(--color-primary)" : "var(--color-text-muted)",
-            flexShrink: 0,
-          }}
-        />
-        {label}
-      </Link>
-    );
-  }
+  const handleDismissSupport = () => {
+    setShowSupportCard(false);
+    try {
+      localStorage.setItem("safepaws_dismiss_support_card", "true");
+    } catch {
+      // Ignore localStorage availability errors
+    }
+  };
 
   return (
     <aside
-      className="flex flex-col h-full w-72 shrink-0"
+      className={`flex h-full shrink-0 flex-col overflow-hidden transition-[width] duration-300 ease-in-out ${collapsed && !isMobile ? "w-[5.25rem]" : "w-64"}`}
       style={{
         background: "var(--color-surface)",
         borderRight: "1px solid var(--color-border)",
       }}
     >
-      <div className="flex flex-col h-full p-4">
+      <div className={`flex h-full flex-col ${collapsed && !isMobile ? "p-3" : "p-4"}`}>
 
-        {/* ── Wordmark ──────────────────────────────────────────────────────── */}
-        <div className="flex items-center justify-between mb-8 px-2">
-          <Link href="/dashboard" onClick={onClose} className="flex flex-col gap-0.5">
-            <h1
-              className="text-xl font-bold tracking-tight leading-none"
-              style={{ color: "var(--color-text)" }}
+        {/* ── Wordmark / Header ─────────────────────────────────────────────── */}
+        <div className={`mb-6 flex min-h-12 items-center ${collapsed && !isMobile ? "justify-center" : "justify-between px-1"}`}>
+          {collapsed && !isMobile ? (
+            <Link
+              href="/dashboard"
+              aria-label="SafePaws dashboard"
+              title="SafePaws dashboard"
+              className="flex h-10 w-10 items-center justify-center rounded-xl transition-transform hover:scale-105"
             >
-              SafePaws
-            </h1>
-            <p className="text-xs font-medium" style={{ color: "var(--color-text-sub)" }}>
-              Premium Pet Transport
-            </p>
-          </Link>
+              <SafePawsIcon className="h-10 w-10" />
+            </Link>
+          ) : (
+            <Logo href="/dashboard" className="h-11 w-auto" />
+          )}
 
           {isMobile && (
             <button
               onClick={onClose}
-              className="p-1.5 rounded-[--radius-sm] transition-colors"
+              className="flex h-11 w-11 items-center justify-center rounded-[--radius-sm] transition-colors hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               style={{ color: "var(--color-text-muted)" }}
               aria-label="Close navigation"
             >
@@ -135,58 +159,108 @@ export function Sidebar({ onClose, isMobile = false }: SidebarProps) {
           )}
         </div>
 
-        {/* ── Main nav ──────────────────────────────────────────────────────── */}
-        <nav className="flex flex-col gap-1 flex-1 overflow-y-auto" aria-label="Main navigation">
+        {/* ── Main nav (sleek, comfortable spacing) ─────────────────────────── */}
+        <nav className="sidebar-scroll flex flex-1 flex-col gap-1 overflow-y-auto pr-0.5" aria-label="Main navigation">
           {NAV_MAIN.map(({ label, href, icon, exact }) => (
-            <NavLink key={href} href={href} label={label} icon={icon} exact={exact} />
+            <SidebarLink
+              key={href}
+              href={href}
+              label={label}
+              icon={icon}
+              exact={exact}
+              onClose={onClose}
+              collapsed={collapsed && !isMobile}
+            />
           ))}
 
           <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
 
           {NAV_SECONDARY.map(({ label, href, icon }) => (
-            <NavLink key={href} href={href} label={label} icon={icon} />
+            <SidebarLink
+              key={href}
+              href={href}
+              label={label}
+              icon={icon}
+              onClose={onClose}
+              collapsed={collapsed && !isMobile}
+            />
           ))}
+          {user.role === "ADMIN" && (
+            <SidebarLink
+              href="/dashboard/admin/bookings"
+              label="Booking requests"
+              icon={ShieldCheck}
+              onClose={onClose}
+              collapsed={collapsed && !isMobile}
+            />
+          )}
         </nav>
 
         {/* ── Bottom section ────────────────────────────────────────────────── */}
         <div className="mt-auto space-y-3 pt-3">
 
-          {/* Support card — Stitch spec */}
-          <div
-            className="p-4 rounded-[--radius-md] border"
-            style={{
-              background: "color-mix(in srgb, #3b82f6 8%, var(--color-surface))",
-              borderColor: "color-mix(in srgb, #3b82f6 20%, transparent)",
-            }}
-          >
-            <div className="flex items-center gap-2 mb-1.5">
-              <Headset size={14} style={{ color: "#3b82f6", flexShrink: 0 }} />
-              <span className="text-xs font-bold" style={{ color: "#1d4ed8" }}>
-                Need Help?
-              </span>
-            </div>
-            <p className="text-xs leading-relaxed mb-3" style={{ color: "#1d4ed8", opacity: 0.8 }}>
-              Contact our 24/7 support for urgent transport issues.
-            </p>
-            <Link
-              href="/dashboard/support"
-              onClick={onClose}
-              className="block w-full py-1.5 text-center text-xs font-semibold rounded-[--radius-sm] border transition-colors"
+          {/* Dismissible Support Card */}
+          {(!collapsed || isMobile) && showSupportCard && (
+            <div
+              className="relative rounded-[--radius-md] border p-3.5 transition-all duration-200"
               style={{
-                background: "var(--color-surface)",
-                color: "#1d4ed8",
-                borderColor: "color-mix(in srgb, #3b82f6 30%, transparent)",
+                background: "color-mix(in srgb, var(--color-primary) 6%, var(--color-surface))",
+                borderColor: "color-mix(in srgb, var(--color-primary) 16%, transparent)",
               }}
             >
-              Contact Support
-            </Link>
-          </div>
+              <div className="mb-1.5 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Headset size={14} style={{ color: "var(--color-primary)", flexShrink: 0 }} />
+                  <span className="text-xs font-bold" style={{ color: "var(--color-primary)" }}>
+                    Need Help?
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleDismissSupport}
+                  className="flex h-5 w-5 items-center justify-center rounded transition-colors hover:bg-black/5"
+                  style={{ color: "var(--color-text-muted)" }}
+                  aria-label="Remove support card"
+                  title="Remove from sidebar"
+                >
+                  <X size={13} />
+                </button>
+              </div>
+              <p className="mb-2.5 text-xs leading-relaxed" style={{ color: "var(--color-text-sub)" }}>
+                Send the team a message through the Help Center form.
+              </p>
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/dashboard/support"
+                  onClick={onClose}
+                  className="flex-1 rounded-[--radius-sm] border py-1.5 text-center text-xs font-semibold transition-colors hover:opacity-90"
+                  style={{
+                    background: "var(--color-surface)",
+                    color: "var(--color-primary)",
+                    borderColor: "color-mix(in srgb, var(--color-primary) 24%, transparent)",
+                  }}
+                >
+                  Contact Support
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleDismissSupport}
+                  className="rounded-[--radius-sm] px-2 py-1.5 text-xs font-medium transition-colors hover:bg-surface-raised"
+                  style={{ color: "var(--color-text-muted)" }}
+                  title="Remove from sidebar"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Book a Ride CTA */}
           <Link
             href="/dashboard/booking"
             onClick={onClose}
-            className="flex w-full items-center justify-center gap-2 h-12 rounded-[--radius-sm] text-sm font-bold tracking-wide transition-colors"
+            title={collapsed ? "Request a journey" : undefined}
+            className={`flex h-12 w-full items-center justify-center rounded-xl text-sm font-bold tracking-wide transition-colors ${collapsed ? "px-0" : "gap-2 px-3"}`}
             style={{
               background: "var(--color-primary)",
               color: "var(--color-primary-foreground)",
@@ -200,33 +274,38 @@ export function Sidebar({ onClose, isMobile = false }: SidebarProps) {
             }
           >
             <Car size={17} />
-            Book a Ride
+            {!collapsed && <span>Request a journey</span>}
           </Link>
 
           {/* User row */}
-          <div
-            className="flex items-center gap-3 px-2 pt-3"
-            style={{ borderTop: "1px solid var(--color-border)" }}
-          >
-            <div
-              className="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-sm font-bold"
-              style={{
-                background: "var(--color-primary)",
-                color: "var(--color-primary-foreground)",
-              }}
+          <div className={`flex items-center border-t border-border pt-3 ${collapsed && !isMobile ? "flex-col gap-3 px-0" : "gap-3 px-2"}`}>
+            <Link
+              href="/dashboard/profile"
+              onClick={onClose}
+              title={collapsed && !isMobile ? user.name : undefined}
+              className={`flex min-w-0 ${collapsed && !isMobile ? "justify-center" : "flex-1 items-center gap-3"}`}
             >
-              A
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold leading-tight truncate" style={{ color: "var(--color-text)" }}>
-                Abina
-              </p>
-              <p className="text-xs truncate" style={{ color: "var(--color-text-sub)" }}>
-                Pet Owner
-              </p>
-            </div>
+              <div
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                style={{ background: "var(--color-primary)", color: "var(--color-primary-foreground)" }}
+              >
+                {user.name.trim().charAt(0).toUpperCase() || "P"}
+              </div>
+              {!collapsed && (
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-bold leading-tight" style={{ color: "var(--color-text)" }}>
+                    {user.name}
+                  </p>
+                  <p className="truncate text-xs" style={{ color: "var(--color-text-sub)" }}>
+                    {accountRoleLabel(user.role)}
+                  </p>
+                </div>
+              )}
+            </Link>
             <button
-              className="p-1.5 rounded-[--radius-sm] transition-colors"
+              type="button"
+              onClick={() => signOut({ callbackUrl: "/login" })}
+              className="rounded-xl p-2 transition-colors hover:bg-surface-raised"
               style={{ color: "var(--color-text-muted)" }}
               aria-label="Log out"
               title="Log out"

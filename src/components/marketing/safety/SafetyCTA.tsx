@@ -1,33 +1,17 @@
-// src/components/marketing/safety/SafetyCTA.tsx
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+
 export default function SafetyCTA() {
   return (
-    <section className="max-w-7xl mx-auto px-6 py-20 text-center">
-      <div className="bg-primary rounded-[2.5rem] p-12 md:p-20 text-white relative overflow-hidden">
-        
-        {/* Decorative circles */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full -ml-20 -mb-20" />
-
+    <section className="mx-auto max-w-7xl px-6 py-16 text-center">
+      <div className="relative overflow-hidden rounded-[2.5rem] bg-primary p-10 text-white md:p-16">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-surface/10" />
         <div className="relative z-10">
-          <h2 className="text-3xl md:text-5xl font-black mb-6">
-            Ready for a worry-free journey?
-          </h2>
-          
-          <p className="text-white/90 text-xl mb-10 max-w-2xl mx-auto">
-            Download our comprehensive 12-page Safety Whitepaper or get a personalized quote for your pet&apos;s travel today.
-          </p>
-
-          <div className="flex flex-col md:flex-row gap-4 justify-center">
-            <button className="bg-white text-primary px-10 py-4 rounded-2xl font-bold text-lg hover:scale-105 transition-transform active:scale-95">
-              Get a Quote
-            </button>
-            
-            <button className="border-2 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white/10 transition-all active:scale-95">
-              Download PDF Guide
-            </button>
-          </div>
+          <h2 className="text-3xl font-black md:text-5xl">Start with a conversation about your pet’s journey</h2>
+          <p className="mx-auto mb-8 mt-5 max-w-2xl text-base leading-relaxed text-white/85">Share your route and care notes. The SafePaws team will review availability and send a quote before you decide.</p>
+          <Link href="/register" className="inline-flex items-center gap-2 rounded-xl bg-surface px-6 py-3.5 text-sm font-bold text-primary hover:bg-surface/90">Request a quote <ArrowRight size={16} /></Link>
         </div>
       </div>
     </section>
-  );
+  )
 }

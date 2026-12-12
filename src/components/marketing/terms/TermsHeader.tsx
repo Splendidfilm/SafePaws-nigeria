@@ -1,14 +1,8 @@
-// src/components/marketing/terms/TermsHeader.tsx
 export default function TermsHeader() {
   return (
-    <div className="mb-12 border-b-2 pb-8 border-b-zinc-300">
-      <h1 className="text-4xl font-bold text-zinc-900 mb-3">Terms of Service</h1>
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-        <p className="text-zinc-600">Effective Date: October 24, 2024</p>
-        <span className="bg-[#D1F5EF] text-[#007A6B] px-5 py-2 rounded-full text-xs font-medium tracking-wide">
-          SAFEPAWS NIGERIA COMPLIANCE
-        </span>
-      </div>
+    <div className="mb-12 border-b-2 border-b-border pb-8">
+      <h1 className="mb-3 text-4xl font-bold text-text">Service information</h1>
+      <p className="max-w-3xl text-text-sub">How accounts and booking requests currently work on the SafePaws website.</p>
     </div>
-  );
+  )
 }

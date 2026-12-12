@@ -9,19 +9,19 @@ const CARDS = [
     icon: UserPlus,
     title: 'Create an account',
     description:
-      'Sign up in seconds. Add your name, phone, and email — your dashboard is ready immediately.',
+      'Create an account with your contact details and verify your email before signing in.',
   },
   {
     icon: PawPrint,
     title: 'Register your pet',
     description:
-      'Add your pet\'s profile: breed, weight, vaccination records, and any special travel needs.',
+      'Save your pet’s type, breed, weight, allergies, medical notes, and travel care details.',
   },
   {
     icon: ShieldCheck,
-    title: 'Book, track & relax',
+    title: 'Request a quote',
     description:
-      'Schedule a pickup, watch your pet\'s journey live on the map, and get photo updates along the way.',
+      'Share the route and date. The team reviews availability and sends a quote before you confirm.',
   },
 ];
 
@@ -107,13 +107,13 @@ export default function GetStarted() {
             className="text-3xl md:text-4xl font-black leading-tight mb-4"
             style={{ color: 'var(--color-text)' }}
           >
-            Up and running in 3 steps
+            Send a journey request in 3 steps
           </h2>
           <p
             className="text-base max-w-md mx-auto"
             style={{ color: 'var(--color-text-sub)' }}
           >
-            No complicated setup. Your first booking takes less than 5 minutes.
+            Create your account, save your pet’s care details, then request a quote for a route.
           </p>
           {/* Animated underline */}
           <motion.div

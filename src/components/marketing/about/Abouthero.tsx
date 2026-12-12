@@ -1,51 +1,22 @@
-// src/components/marketing/about/AboutHero.tsx
-// 'use client'
-import Image from "next/image";
+import Link from 'next/link'
+import Image from 'next/image'
+
 export default function AboutHero() {
   return (
-    <section className="relative py-20 overflow-hidden bg-bg w-full ">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        
+    <section className="w-full overflow-hidden bg-bg py-16 sm:py-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
         <div>
-          <span className="text-primary font-bold tracking-widest uppercase text-sm mb-4 block">
-            Our Story
-          </span>
-          <h1 className="text-5xl md:text-7xl font-black tracking-tight text-zinc-900 leading-tight dark:text-zinc-100 mb-6">
-            Founded by <span className="text-primary">Pet Lovers</span>, Built for Safety.
-          </h1>
-          <p className="text-lg text-zinc-600 mb-8 max-w-xl leading-relaxed dark:text-zinc-300 ">
-            SafePaws Nigeria began with a simple observation: pets aren&apos;t just luggage—they are family. 
-            Born in Lagos, we set out to redefine regional pet transport with a &apos;   safety first&apos; mindset.
+          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-primary">About SafePaws</p>
+          <h1 className="text-4xl font-black leading-tight text-text  md:text-6xl">Pet transport deserves a clear plan.</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-sub ">
+            SafePaws helps pet owners share a route and their pet’s care details, then review availability and a quote with the team before confirming a journey.
           </p>
-
-          <div className="flex gap-8">
-            <div className="border-r-2 border-zinc-300 pr-5" >
-              <span className="text-4xl font-black text-primary  ">5k+</span>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400 ">Happy Pets</p>
-            </div>
-            <div className="border-r-2 border-zinc-300 pr-5">
-              <span className="text-4xl font-black text-primary">36</span>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">States Covered</p>
-            </div>
-            <div>
-              <span className="text-4xl font-black text-primary">100%</span>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400 ">Safety Record</p>
-            </div>
-          </div>
+          <Link href="/register" className="mt-8 inline-flex rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white hover:bg-primary/90">Start a booking request</Link>
         </div>
-
-        <div className="relative">
-          <div className="absolute -top-10 -right-10 w-64 h-64 bg-[#D1F5EF]/30 rounded-full blur-3xl" />
-          <div className="relative rounded-3xl overflow-hidden shadow-2xl transform rotate-2 w-full h-125">
-            <Image 
-              src={'/images/about_hero.png'}
-              alt="Founders with pet"
-              fill
-              className="w-full h-125 object-cover"
-            />
-          </div>
+        <div className="relative h-80 overflow-hidden rounded-3xl shadow-xl sm:h-[28rem]">
+          <Image src="/images/about_hero.png" alt="A pet travelling with its owner" fill className="object-cover" priority />
         </div>
       </div>
     </section>
-  );
+  )
 }

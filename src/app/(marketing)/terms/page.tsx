@@ -7,11 +7,11 @@ export default function TermsOfService() {
   return (
     <>
       
-      <main className="min-h-screen bg-[#F8FAF9] pt-30 pb-20 w-ful">
+      <main className="min-h-screen w-full bg-bg px-6 pb-20 pt-30">
         <div className="w-full mx-auto px-6">
           <TermsHeader />
           
-          <div className="flex w-full gap-10 mt-20 border-b-2 border-b-zinc-800">
+          <div className="mx-auto mt-12 flex w-full max-w-7xl gap-10 border-b-2 border-b-border">
             <TermsSidebar />
             <TermsContent />
           </div>

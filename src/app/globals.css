@@ -2,10 +2,10 @@
 
 @theme {
   /* Brand colours */
-  --color-primary: #17CFAD;
-  --color-primary-hover: #13b899;
-  --color-primary-foreground: #0d1f1c;
-  --color--primary-outline:#a0b3b0;
+  --color-primary: #174C3C;
+  --color-primary-hover: #113B2E;
+  --color-primary-foreground: #FFFFFF;
+  --color--primary-outline:#D2E3D8;
 
   /* Light mode surfaces */
   --color-bg: #f8faf9;
@@ -32,10 +32,64 @@
   --radius-xl: 24px;
 
   /* Font — placeholder until you pick */
-  --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-display: var(--font-heading), system-ui, sans-serif;
-    --font-sans: var(--font-inter);
-  --font-display: var(--font-noto);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+.dashboard-shell {
+  --color-primary: #174C3C;
+  --color-primary-hover: #113B2E;
+  --color-primary-foreground: #FFFFFF;
+  --color-bg: #F7F8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F0F3F1;
+  --color-border: #E3E8E3;
+  --color-border-strong: #D2E3D8;
+  --color-text: #202923;
+  --color-text-sub: #68736B;
+  --color-text-muted: #8A948D;
+  --color-error: #B54747;
+  --color-success: #3D8065;
+  --color-warning: #A96412;
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.refreshed-marketing-shell {
+  --color-primary: #174C3C;
+  --color-primary-hover: #113B2E;
+  --color-primary-foreground: #FFFFFF;
+  --color-bg: #F7F8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F0F3F1;
+  --color-border: #E3E8E3;
+  --color-border-strong: #D2E3D8;
+  --color-text: #202923;
+  --color-text-sub: #68736B;
+  --color-text-muted: #8A948D;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.landing-marketing-shell {
+  --color-primary: #174C3C;
+  --color-primary-hover: #113B2E;
+  --color-primary-foreground: #FFFFFF;
+  --color-bg: #F7F8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F0F3F1;
+  --color-border: #E3E8E3;
+  --color-border-strong: #D2E3D8;
+  --color-text: #202923;
+  --color-text-sub: #68736B;
+  --color-text-muted: #8A948D;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
 }
 
 /* Dark mode — system preference #0f1f1c */
@@ -86,7 +140,59 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Skeleton shimmer used by dashboard/loading states */
+@keyframes safepaws-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-surface-raised) 88%, var(--color-border));
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-surface) 75%, transparent),
+    transparent
+  );
+  animation: safepaws-shimmer 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}
+
 .custom-checkbox:checked {
     background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAgCUcwrPodZimgjmPskgA_gT1-KTu6SCsZ0vBxDDj7A4VT3Dy7zk2zzk5OqwTT2HBR5HIBazEYnVwgyC0vfAPFSLQcGNJe74FFyeFajkm7dUqclG0r7v63J3kjyg110ytmENQLLrbrjNR-6CG5qNqq3TBYr1tCJqmqYyYEkwEmydwI-zE8GcQdZL_ouojJwLvljh80h8F_O04mS8_1pSLnH5QshOLDiW3qTuzQwjMf2pVZvvOO8kzJV_CsY9NtCReroLvtqgcpIyHV)
     }
 
+
+/* Custom sleek sidebar scrollbar */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 9999px;
+}

@@ -9,7 +9,7 @@ export default function FinalCTA() {
   const router = useRouter()
 
   return (
-    <section className="py-20 border-b border-b-zinc-600">
+    <section className="border-b border-border py-20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="bg-primary rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
           {/* Decorative circles */}
@@ -25,8 +25,7 @@ export default function FinalCTA() {
             Join thousands of Nigerian pet owners who trust SafePaws for long-distance and local relocation.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center relative z-
-          10">
+          <div className="relative z-10 flex flex-col justify-center gap-4 sm:flex-row">
            <Button
            variant="about"
             size="lg"

@@ -1,119 +1,42 @@
+import Link from 'next/link'
+import Logo from './Logo'
 
-import React from 'react';
-import Logo from './Logo';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-
-function Footer() {
-
-const company =[
-  {name:'About Us', link:'/about'},
-  {name:'Careers', link:'/careers'},
-  {name:'Press', link:'/press'},
+const links = [
+  { name: 'About SafePaws', href: '/about' },
+  { name: 'Help center', href: '/help' },
+  { name: 'Safety information', href: '/safety' },
+  { name: 'Terms of service', href: '/terms' },
 ]
 
-const support =[
-  {name:'Help Center', link:'/help'},
-  {name:'Safety Guidelines', link:'/safety'},
-  {name:'Terms of Service', link:'/terms'},
-]
-
+export default function Footer({ landing = false }: { landing?: boolean }) {
+  const textStrong = landing ? 'text-text' : 'text-zinc-800 dark:text-zinc-100'
+  const textSub = landing ? 'text-text-sub' : 'text-zinc-600 dark:text-zinc-300'
   return (
-    <footer className="w-full bg-bg dark:border-t  pt-16 pb-10 rounded-b-3xl mb-18 shadow-2xl dark:shadow-primary-foreground  ">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
-        
-        {/* Main Footer Content */}
-        <div className="flex flex-col lg:flex-row gap-12 pb-12 border-b border-zinc-200">
-
-          
-          {/* Logo + Description */}
-          <div className="flex-1 lg:w-2/5">
+    <footer className={`mb-18 w-full rounded-b-3xl bg-bg pt-12 shadow-2xl md:pt-16 ${landing ? 'border-t border-border shadow-sm' : 'dark:border-t dark:shadow-primary-foreground'}`}>
+      <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
+        <div className="flex flex-col gap-10 border-b border-zinc-200 pb-10 md:flex-row md:justify-between md:gap-12 md:pb-12">
+          <div className="max-w-md">
             <Logo />
-            <p className="mt-6 text-[#6B7280] leading-relaxed max-w-md dark:text-zinc-300 ">
-              Providing safe, reliable, and comfortable transportation for pets across Nigeria. 
-              Because they aren&apos;t just cargo — they are family.
+            <p className={`mt-6 leading-relaxed ${textSub}`}>
+              Create a pet profile and send the SafePaws team a transport request. The team can review your route and follow up with a quote.
             </p>
           </div>
-
-          {/* Links Sections */}
-          <div className="flex-1 grid grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-10">
-            
-            {/* Company */}
-            <div>
-              <h3 className="font-semibold text-slate-700 mb-4 dark:text-zinc-100 ">Company</h3>
-              <ul className="space-y-3">
-                {company.map((item,index) => (
-                  <Link 
-                  key={index}
-                  href={item.link}>
-                    <li 
-                    className="text-[#6B7280] hover:text-primary transition-colors cursor-pointer dark:text-zinc-300"
-                  >
-                    {item.name }
-                  </li>
-                  </Link>
-                ))}
-              </ul>
-            </div>
-
-            {/* Support */}
-            <div>
-              <h3 className="font-semibold text-slate-700 mb-4 dark:text-zinc-100">Support</h3>
-              <ul className="space-y-3">
-                {support.map((item, index) => (
-                  <Link 
-                  key={index}
-                  href={item.link}
-                  >
-                  <li 
-                    className="text-[#6B7280] hover:text-primary transition-colors cursor-pointer dark:text-zinc-300 "
-                  >
-                    {item.name}
-                  </li>
-                  </Link>
-                ))}
-              </ul>
-            </div>
-
-            {/* Contact */}
-            <div className=' w-5xl ' >
-              <h3 className="font-semibold text-slate-700 mb-4 dark:text-zinc-100">Contact</h3>
-              <ul className="space-y-3">
-                  <li className="text-[#6B7280] ] transition-colors cursor-pointer dark:text-zinc-300 ">
-                  Email: <a className='hover:text-primary' href="mailto:info@safepawsng.com">info@safepaws.ng</a>
+          <div>
+            <h2 className={`mb-4 font-semibold ${textStrong}`}>SafePaws</h2>
+            <ul className="space-y-3">
+              {links.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={`${textSub} transition-colors hover:text-primary`}>{item.name}</Link>
                 </li>
-                <li className="text-[#6B7280] transition-colors cursor-pointer dark:text-zinc-300 flex ">
-                  Phone:<span className='w-max flex flex-col items-start ml-2 justify-center group ' >
-                    <a className='hover:text-primary' href="tel:+2349127730659">+234 912 773 0659</a>
-                   
-                  </span>
-                </li>
-              </ul>
-            </div>
-
+              ))}
+            </ul>
           </div>
-          
         </div>
-
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-zinc-500 dark:text-zinc-200">
-          <p>
-            &copy; {new Date().getFullYear()} SafePaws Nigeria. All rights reserved.
-          </p>
-
-          <div className="flex items-center gap-8">
-            {/* <p className="hover:text-[#17CFAD] transition-colors cursor-pointer">
-              Privacy Policy
-            </p> */}
-            <Link href="/terms" className="hover:text-primary transition-colors cursor-pointer">
-              Terms of Service
-            </Link>
-          </div>    
+        <div className={`flex flex-col items-start justify-between gap-4 py-6 text-sm md:flex-row md:items-center ${landing ? 'text-text-sub' : 'text-zinc-500 dark:text-zinc-300'}`}>
+          <p>&copy; {new Date().getFullYear()} SafePaws Nigeria.</p>
+          <Link href="/help#contact-support" className="transition-colors hover:text-primary">Contact support</Link>
         </div>
-
-      </div>  
+      </div>
     </footer>
-  );    
+  )
 }
-  
-export default Footer;

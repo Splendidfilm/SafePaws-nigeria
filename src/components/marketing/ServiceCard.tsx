@@ -15,25 +15,22 @@ export default function ServiceCard({
   description 
 }: ServiceCardProps) {
   return (
-    <div className="flex flex-col bg-zinc-50 dark:bg-cardbg shadow-lg rounded-3xl py-10 px-8 gap-6 
-                    hover:shadow-2xl hover:-translate-y-1 border border-zinc-100 dark:border-[#2a403d] 
-                    transition-all duration-300 group w-full">
+    <div className="group flex w-full flex-col gap-5 rounded-2xl border border-border bg-surface px-7 py-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-lg">
       
       {/* Icon Container */}
-      <div className="bg-[#D1F5EF] dark:bg-primary/20 w-fit rounded-2xl p-4 
-                      group-hover:bg-primary transition-colors">
+      <div className="w-fit rounded-xl bg-[#EAF2ED] p-3 transition-colors group-hover:bg-primary">
         <Icon 
           size={42} 
           strokeWidth={2.25}
-          className="text-primary dark:text-[#5efbd7] group-hover:text-white transition-colors" 
+          className="text-primary transition-colors group-hover:text-white"
         />
       </div>
 
-      <h3 className="text-slate-900 dark:text-white font-semibold text-2xl leading-tight">
+      <h3 className="text-xl font-bold leading-tight text-text">
         {title}
       </h3>
 
-      <p className="text-slate-600 dark:text-zinc-400 text-[15.5px] leading-relaxed">
+      <p className="text-sm leading-relaxed text-text-sub">
         {description}
       </p>
     </div>

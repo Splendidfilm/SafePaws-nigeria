@@ -1,11 +1,5 @@
-import React from 'react'
+import { redirect } from 'next/navigation'
 
-function page() {
-  return (
-    <div>
-      settings
-    </div>
-  )
+export default function SettingsPage() {
+  redirect('/dashboard/profile')
 }
-
-export default page

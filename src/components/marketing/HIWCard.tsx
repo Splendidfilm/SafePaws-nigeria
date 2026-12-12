@@ -17,19 +17,19 @@ function HIWCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="w-full md:w-2/3 flex flex-col items-center md:items-start bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-shadow dark:bg-[#162a26] dark:border-white/20 dark:border  "
+      className="flex w-full flex-col items-center rounded-2xl border border-border bg-surface p-7 shadow-sm transition-shadow hover:shadow-md md:w-2/3 md:items-start"
     >
       {/* Number Circle - Auto play animation when in view */}
       <motion.div
         initial={{ 
           scale: 0.6, 
           rotate: -15,
-          backgroundColor: '#D1F5EF' 
+          backgroundColor: '#EAF2ED'
         }}
         whileInView={{ 
           scale: 1.1,      // This acts like the "hover" scale
           rotate: 10,
-          backgroundColor: '#17CFAD'
+          backgroundColor: '#D2E3D8'
         }}
         whileHover={{ 
           scale: 1.2, 
@@ -41,16 +41,16 @@ function HIWCard({
           ease: "backOut",
           backgroundColor: { duration: 0.4, delay: 0.1 }
         }}
-        className="w-16 h-16 flex items-center justify-center rounded-full text-3xl font-bold text-white shadow-lg mb-6 "
+        className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl text-2xl font-bold text-primary shadow-sm"
       >
         {number}
       </motion.div>
 
-      <h2 className="text-2xl font-semibold text-slate-800 text-center md:text-left mb-3 dark:text-white ">
+      <h2 className="mb-3 text-center text-xl font-bold text-text md:text-left">
         {title}
       </h2>
 
-      <p className="text-slate-600 text-base leading-relaxed text-center md:text-left dark:text-white/80">
+      <p className="text-center text-sm leading-relaxed text-text-sub md:text-left">
         {description}
       </p>
     </motion.div>

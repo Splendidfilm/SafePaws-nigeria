@@ -1,24 +1,16 @@
 import type { Metadata } from 'next';
-import { Inter, Noto_Sans } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const notoSans = Noto_Sans({
-  subsets: ['latin'],
-  variable: '--font-noto',
-  weight: ['400', '500', '700', '900'],
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
-  title: 'SafePaws Nigeria - Premium Pet Transportation',
-  description: 'Safe, reliable, and comfortable transportation for pets across Nigeria.',
-  icons: { icon: '/favicon.ico' },
+  title: 'SafePaws Nigeria | Animal & Pet Health, Herd Records & Transport',
+  description: 'Manage livestock herds, companion pets, vaccination protocols, treatments, and transport across Nigeria.',
+  icons: { icon: '/favicon.ico', apple: '/images/safepaws-icon.png' },
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'SafePaws',
+  },
 };
 
 export default function RootLayout({
@@ -27,8 +19,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${notoSans.variable}`}>
+    <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"

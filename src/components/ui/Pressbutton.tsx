@@ -4,7 +4,7 @@ export default function Press({ onClick,}: { onClick?: () => void; }) {
   return (
     <button
       onClick={onClick}
-        className="bg-[#17CFAD] text-white px-8 py-4 rounded-2xl font-bold ex items-center gap-2 hover:shadow-lg transition-all" >
+        className="bg-[#174C3C] text-white px-8 py-4 rounded-2xl font-bold ex items-center gap-2 hover:shadow-lg transition-all" >
     <a 
     href="#latest-news" >
               Latest Coverage

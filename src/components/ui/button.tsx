@@ -13,6 +13,8 @@ type ButtonProps = {
     | 'insurance'
     | 'carriers'
     | 'latestNews'
+    | 'landingPrimary'
+    | 'landingOutline'
     | 'none';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
@@ -34,7 +36,7 @@ function Button({
   const variants = {
     primary:
       'bg-primary text-primary-foreground hover:bg-primary-hover rounded-xl ' +
-      'shadow-[0_2px_10px_rgba(23,207,173,0.30)] hover:shadow-[0_4px_18px_rgba(23,207,173,0.40)]',
+      'shadow-[0_2px_10px_rgba(23,76,60,0.18)] hover:shadow-[0_4px_18px_rgba(23,76,60,0.24)]',
 
     secondary:
       'bg-transparent border-[1.5px] border-primary text-primary rounded-xl ' +
@@ -46,7 +48,7 @@ function Button({
       'dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:border-zinc-500 dark:hover:text-white',
 
     about:
-      'bg-white text-primary-foreground rounded-full ' +
+      'bg-white text-primary rounded-full ' +
       'shadow-[0_2px_8px_rgba(0,0,0,0.10)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.14)] hover:scale-[1.03]',
 
     aboutOutline:
@@ -64,7 +66,13 @@ function Button({
 
     latestNews:
       'bg-primary text-primary-foreground rounded-2xl ' +
-      'shadow-[0_2px_10px_rgba(23,207,173,0.25)] hover:shadow-[0_6px_22px_rgba(23,207,173,0.38)]',
+      'shadow-[0_2px_10px_rgba(23,76,60,0.16)] hover:shadow-[0_6px_22px_rgba(23,76,60,0.24)]',
+
+    landingPrimary:
+      'bg-[#174C3C] text-white rounded-xl shadow-[0_2px_10px_rgba(23,76,60,0.18)] hover:bg-[#113B2E] hover:shadow-[0_4px_18px_rgba(23,76,60,0.24)]',
+
+    landingOutline:
+      'bg-white border border-[#D2E3D8] text-[#174C3C] rounded-xl hover:bg-[#EAF2ED] hover:border-[#174C3C]',
 
       none:'',
   };

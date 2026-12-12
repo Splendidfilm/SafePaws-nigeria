@@ -1,20 +1,12 @@
-import BenefitsSection from '@/components/marketing/careers/BenefitsSection'
-import CareersHero from '@/components/marketing/careers/CareersHero'
-import CultureSection from '@/components/marketing/careers/CultureSection'
-import GeneralInquiryCTA from '@/components/marketing/careers/GeneralInquiryCTA'
-import OpenRolesSection from '@/components/marketing/careers/OpenRolesSection'
-import React from 'react'
+import Link from 'next/link'
 
-function page() {
+export default function CareersPage() {
   return (
-    <div className='w-full dark:bg-bg' >
-      <CareersHero />
-      <CultureSection/>
-      <BenefitsSection/>
-      <OpenRolesSection/>
-      <GeneralInquiryCTA/>
-    </div>
+    <main className="mx-auto min-h-[60vh] max-w-4xl px-6 py-24">
+      <p className="mb-4 text-sm font-bold uppercase tracking-widest text-primary">Careers</p>
+      <h1 className="mb-5 text-4xl font-bold text-zinc-900">Work with SafePaws</h1>
+      <p className="mb-8 max-w-2xl leading-relaxed text-zinc-600">There are no open roles published here at this time.</p>
+      <Link href="/help#contact-support" className="inline-flex rounded-xl bg-primary px-5 py-3 font-bold text-white">Contact SafePaws</Link>
+    </main>
   )
 }
-
-export default page

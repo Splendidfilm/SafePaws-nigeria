@@ -1,81 +1,31 @@
-// src/components/marketing/about/TeamSection.tsx
-'use client'
-import Image from "next/image";
-import { motion } from "framer-motion";
+import Link from 'next/link'
+import { ClipboardCheck, MessageCircle, Route } from 'lucide-react'
+
+const steps = [
+  { icon: ClipboardCheck, title: 'Review', text: 'A team member reviews your requested date, service, and pet care notes.' },
+  { icon: Route, title: 'Quote', text: 'The route is checked and a quote is shared for you to accept or decline.' },
+  { icon: MessageCircle, title: 'Coordinate', text: 'If you accept, the team coordinates payment and pickup details with you.' },
+]
 
 export default function TeamSection() {
-  const team = [
-    {
-      name: "Dr. Amara Oke",
-      role: "Chief Veterinarian",
-      image: "/images/Amara.png",
-      title: "Medical Oversight"
-    },
-    {
-      name: "Tunde Bakare",
-      role: "Lead Handler",
-      image: "/images/Tunde.png",
-      title: "Logistics Expert"
-    },
-    {
-      name: "Chioma Uzor",
-      role: "Support Head",
-      image: "/images/Amara.png",
-      title: "Client Success"
-    },
-    {
-      name: "Ibrahim Musa",
-      role: "Regional Director",
-      image: "/images/Ibrahim.png",
-      title: "Operations"
-    }
-  ];
-
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-          <div className="max-w-xl">
-            <h2  className="text-4xl font-black text-zinc-900 mb-4">Our Expert Handlers</h2>
-            <p className="text-zinc-600">
-              The heart of SafePaws is our team of dedicated professionals who bring years of veterinary and handling experience to every trip.
-            </p>
-          </div>
-          <button
-          onClick={() => window.location.href = '/careers'}
-          className="bg-zinc-900 text-white px-8 py-3 rounded-full font-bold hover:bg-[#17CFAD] transition-colors">
-            Join the Team
-          </button>
+    <section className="w-full bg-surface py-20 ">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <h2 className="text-3xl font-black text-text  md:text-4xl">People review every request</h2>
+          <p className="mt-4 text-text-sub ">The booking flow gives the SafePaws team the details needed to discuss your pet’s journey with you.</p>
         </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
-          {team.map((member, index) => (
-            <div key={index} className="group">
-              <div className="aspect-3/4 rounded-3xl overflow-hidden mb-4 relative">
-                <Image 
-                  src={member.image}
-                  alt={member.name}
-                  fill
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <motion.div
-                     initial={{ opacity: 0, y: 15 }}
-                     whileInView={{ opacity: 1, y: 0, scale: 1.1 }}
-                     transition={{ duration: 0.5, ease: "easeOut" }}
-                className="absolute bottom-4 left-4 right-4 transition-all duration-300">
-                  <motion.div
-                  className="bg-white/90 backdrop-blur-md p-4 rounded-2xl">
-                    <p className="text-xs font-bold text-primary uppercase tracking-wider">{member.role}</p>
-                  </motion.div>
-                </motion.div>
-              </div>
-              <h4 className="text-xl font-bold text-zinc-900">{member.name}</h4>
-              <p 
-              className="text-zinc-600">{member.title}</p>
-            </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {steps.map(({ icon: Icon, title, text }) => (
+            <article key={title} className="rounded-2xl border border-border p-6 ">
+              <Icon className="text-primary" size={22} />
+              <h3 className="mt-4 text-lg font-bold text-text ">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-sub ">{text}</p>
+            </article>
           ))}
         </div>
+        <div className="mt-9 text-center"><Link href="/help" className="text-sm font-bold text-primary hover:underline">Visit the Help Center</Link></div>
       </div>
     </section>
-  );
+  )
 }

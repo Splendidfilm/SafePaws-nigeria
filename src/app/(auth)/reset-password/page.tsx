@@ -1,11 +1,10 @@
-import React from 'react'
+import ResetPassword from '@/components/auth/ResetPassword'
 
-function page() {
-  return (
-    <div>
-      Reset Password
-    </div>
-  )
+export default async function ResetPasswordPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ token?: string }>
+}) {
+  const { token } = await searchParams
+  return <ResetPassword token={token ?? ''} />
 }
-
-export default page

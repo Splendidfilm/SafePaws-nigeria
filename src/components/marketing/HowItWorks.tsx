@@ -2,28 +2,29 @@
 'use client'
 import React from 'react'
 import HIWCard from './HIWCard'
+import Link from 'next/link'
 
 function HowItWorks() {
 
     const steps = [
-        {number: 1, title: 'Request Quote', description: 'Enter pickup and destination details to getan instant price estimate.'},
-        {number: 2, title: 'Schedule Pickup', description: 'Choose a convenient time for our team to pick up your pet/animal.'},
-        {number: 3, title: 'Safe Transport', description: 'Our trained drivers ensure a comfortable and secure journey for your pet/animal.'},
-        {number: 4, title: 'Track & Arrive', description: 'Monitor the journey in real-time and receive updates until your pet/animal arrives safely.'},
+        {number: 1, title: 'Share your route', description: 'Enter pickup and destination details, date, time window, and the service you need.'},
+        {number: 2, title: 'Add pet care details', description: 'Select a saved pet profile and include medication, dietary, or behaviour notes.'},
+        {number: 3, title: 'Review your quote', description: 'The SafePaws team checks availability and the route, then sends you a quote to accept or decline.'},
+        {number: 4, title: 'Confirm the journey', description: 'If you accept, coordinate payment and pickup details with the team before the trip is confirmed.'},
     ]
 
   return (
-    <section className='flex  w-full p-7 px-4 items-start justify-start dark:bg-[#11211e]  ' id='how-it-works' >
-<div className=" flex flex-col gap-10 items-start justify-start w-4/5 mx-auto " >
+    <section className='flex w-full items-start justify-start bg-bg px-4 py-16 md:py-20' id='how-it-works' >
+<div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-start gap-10" >
     <div className='flex w-full justify-between items-center flex-wrap' >
 <div className='flex flex-col items-start' >
-        <h1 className='text-[#21302d] font-bold text-3xl dark:text-white ' >How It <span className='text-primary font-serif' >Works</span></h1>
-<p className='text-[#5F8881] py-4 text-lg dark:text-white/80 ' >Simple steps to get your pet moving safely.</p>
+        <h1 className='text-text font-bold text-3xl md:text-4xl' >How it <span className='text-primary' >works</span></h1>
+<p className='py-3 text-base text-text-sub md:text-lg' >A clear request, a route review, and a quote for you to consider.</p>
 </div>
 
-<button className=' text-slate-800 font-bold  border-slate-800 border-2  rounded-xl hover:bg-slate-800  transition-colorsflex cursor-pointer items-center justify-center h-12 px-6  transition-all hover:text-white  text-base tracking-[0.015em] active:scale-95  dark:hover:bg-white/20 dark:border-white dark:text-white/90 ' >
-  Learn More
-</button>
+<Link href="/help" className="inline-flex h-11 items-center justify-center rounded-xl border border-border-strong bg-surface px-5 text-sm font-bold tracking-[0.015em] text-primary transition-colors hover:bg-[#EAF2ED]">
+  Visit Help Center
+</Link>
 
 </div>
 <div className='grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-10 w-full place-items-center place-content-center ' >

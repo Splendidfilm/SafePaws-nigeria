@@ -1,123 +1,27 @@
 'use client'
-import React, { useState } from 'react'
+
 import { X } from 'lucide-react'
 
-type PaymentModalProps ={
-    isOpen: boolean;
-    onClose: () => void;
+type PaymentModalProps = {
+  isOpen: boolean
+  onClose: () => void
 }
 
 export default function PaymentModal({ isOpen, onClose }: PaymentModalProps) {
-const [copied, setCopied] = useState(false)
-
-const copyAccountNumber = () => {
-  navigator.clipboard.writeText('1224559800')
-
-  setCopied(true)
-
-  setTimeout(() => {
-    setCopied(false)
-  }, 2000)
-
-}
-
-    if (!isOpen) return null
+  if (!isOpen) return null
 
   return (
-    <div className='fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/70 backdrop-blur-sm' >
-        <div className="bg-white  max-w-lg rounded-3xl shadow-2xl overflow-y-scroll h-10/12"
-        onClick={(e)=> e.stopPropagation}
-        >
-            <div className="px-6 py-5 border-b flex items-center justify-between">
-        <h2 className='text-xl font-bold text-zinc-900' >Accepted Payment Methods</h2>
-        <button 
-        onClick={onClose}
-        className='p-2 hover:bg-zinc-100 rounded-full'
-        aria-label="Close payment modal"
-        title="Close payment modal"
-        >   
-            <X size={24} className='text-zinc-500' />
-        </button>
-            </div>
-
-        <div className=" p-6 space-y-8 ">
-        <section>
-            <h3 className='text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4' >Online Gateway</h3>
-        <div className="grid grid-cols-2 gap-4">
-            {/* Paystack */}
-            <div className="flex flex-col items-center justify-center p-6 bg-white border border-zinc-200 rounded-2xl hover:border-primary transition-all cursor-pointer group ">
-                <div className="  bg-blue-100 rounded-full flex flex-col  items-center justify-center mb-3">
-                <span className="material-symbols-outlined text-blue-600 text-3xl p-4">account_balance_wallet</span>
-                
-                </div>
-                <span className='font-bold text-zinc-800' >Paystack</span>
-                <span className='text-xs textzinc-500 mt-1' >
-                    Card & Bank App
-                </span>
-            </div>
-            {/* Flutterwave */}
-            <div className="flex flex-col items-center justify-center p-6 bg-white border border-zinc-200 rounded-2xl hover:border-primary transition-all cursor-pointer group">
-                <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mb-3">
-                <span className="material-symbols-outlined text-orange-600 text-3xl">payments</span>
-                </div>
-                <span className='font-bold text-zinc-800' >Flutterwave</span>
-                <span className='text-xs textzinc-500 mt-1' >
-                    Mobile Money & Cards
-                </span>
-            </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <section role="dialog" aria-modal="true" aria-labelledby="payment-modal-title" className="w-full max-w-lg rounded-3xl bg-surface shadow-2xl">
+        <div className="flex items-center justify-between border-b px-6 py-5">
+          <h2 id="payment-modal-title" className="text-xl font-bold text-text">Payment information</h2>
+          <button onClick={onClose} className="rounded-full p-2 hover:bg-surface-raised" aria-label="Close payment information"><X size={24} /></button>
         </div>
-        </section>
-
-        <section className="bg-zinc-50 p-6 rounded-2xl border border-zinc-100">
-            <div className="flex items-center gap-3 mb-5">
-              <span className="material-symbols-outlined text-primary">account_balance</span>
-              <h3 className="text-sm font-bold">Direct Bank Transfer</h3>
-            </div>
-            
-            <div className="space-y-4 text-sm">
-              <div className="flex justify-between">
-                <span className="text-zinc-500">Bank Name</span>
-                <span className="font-semibold">Zenith Bank PLC</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-zinc-500">Account Number</span>
-                <span className="font-semibold flex items-center gap-2">
-                  1224559800 
-                  {
-                    <span 
-                    onClick={copyAccountNumber}
-                  className="material-symbols-outlined text-xs cursor-pointer hover:text-primary">{copied ? 'check' : 'content_copy'}</span>
-                  }
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-zinc-500">Account Name</span>
-                <span className="font-semibold">SafePaws Logistics Ltd</span>
-              </div>
-            </div>
-          </section>
-
-          {/* Pay on Pickup Note */}
-          <section className="flex gap-4 p-5 bg-[#D1F5EF]/30 rounded-2xl border border-primary/20">
-            <span className="material-symbols-outlined text-primary shrink-0">info</span>
-            <div>
-              <h4 className="text-sm font-bold text-primary mb-1">Pay on Pickup Policy</h4>
-              <p className="text-xs text-zinc-600 leading-relaxed">
-                We offer &apos;Pay on Pickup&apos; for local intra-city relocations. 
-                A 30% commitment deposit is required for inter-state bookings.
-              </p>
-            </div>
-          </section>
-
-        {/* Footer */}
-        <div className="px-6 py-5 bg-zinc-50 border-t flex justify-end gap-3">
+        <div className="space-y-4 p-6 text-text-sub">
+          <p>Online payments are not available on this site yet. Sending a booking request does not charge you.</p>
+          <p>If the team can take your trip, they will send a written quote with the price, payment instructions, and service terms. Check those details with the team before paying or accepting.</p>
         </div>
-
-        </div>
-
-        </div>
-
-        </div>
-
+      </section>
+    </div>
   )
 }

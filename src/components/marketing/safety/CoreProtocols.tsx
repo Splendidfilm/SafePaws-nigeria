@@ -1,124 +1,49 @@
-// src/components/marketing/safety/CoreProtocols.tsx
-
-
+const careSteps = [
+  {
+    number: '01',
+    title: 'Share what your pet needs',
+    text: 'Add known allergies, medication instructions, dietary requirements, and behaviour notes to the booking request.',
+  },
+  {
+    number: '02',
+    title: 'Review the travel plan',
+    text: 'Before accepting a quote, confirm the route, timing, handover contacts, and care arrangements with the SafePaws team.',
+  },
+  {
+    number: '03',
+    title: 'Ask your veterinarian',
+    text: 'Discuss travel readiness, feeding, medication, and any health concerns with your veterinarian before the journey.',
+  },
+]
 
 export default function CoreProtocols() {
   return (
-    <section className="max-w-7xl mx-auto px-6 py-20">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        {/* Climate Control - Large Card */}
-        <div className="md:col-span-2 bg-white rounded-3xl p-10 border border-zinc-100 relative overflow-hidden group flex flex-col justify-between">
-          <div>
-            <div className="w-14 h-14 bg-[#D1F5EF] rounded-2xl flex items-center justify-center mb-6">
-              <span className="material-symbols-outlined text-primary text-4xl">ac_unit</span>
-            </div>
-            <h2 className="text-3xl font-bold text-zinc-900 mb-5">Precision Climate Control</h2>
-            <p className="text-zinc-600 text-lg leading-relaxed max-w-md">
-              Nigerian heat demands expert management. Our transit units maintain a consistent 22°C-24°C, monitored in real-time to prevent heat stress.
-            </p>
-          </div>
+    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <div className="mx-auto mb-10 max-w-3xl text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Prepare together</p>
+        <h2 className="mt-3 text-3xl font-black text-text sm:text-4xl">Make your pet’s needs clear before travel</h2>
+        <p className="mt-4 text-base leading-relaxed text-text-sub">The booking request is the start of a conversation about route, timing, and care. Confirm the plan with the team before accepting a quote.</p>
+      </div>
 
-          <div className="mt-10 flex flex-wrap gap-3">
-            <span className="px-4 py-2 bg-white border border-primary/20 rounded-full text-xs font-bold text-primary">REAL-TIME TELEMETRY</span>
-            <span className="px-4 py-2 bg-white border border-primary/20 rounded-full text-xs font-bold text-primary">AUXILIARY POWER</span>
-          </div>
+      <div className="grid gap-5 md:grid-cols-3">
+        {careSteps.map((step) => (
+          <article key={step.number} className="rounded-3xl border border-border bg-surface p-7 shadow-sm">
+            <p className="text-sm font-black tracking-widest text-primary">{step.number}</p>
+            <h3 className="mt-4 text-xl font-bold text-text">{step.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-text-sub">{step.text}</p>
+          </article>
+        ))}
+      </div>
 
-          <span className="material-symbols-outlined absolute -right-16 -bottom-16 text-[220px] text-primary/5 group-hover:scale-110 transition-transform">thermostat</span>
-        </div>
+      <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950">
+        <h3 className="font-bold">Medication and sedation</h3>
+        <p className="mt-1 text-sm leading-relaxed">Do not change medication or sedate your pet for travel unless your veterinarian has instructed you to do so.</p>
+      </div>
 
-        {/* Handler Training */}
-        <div className="bg-[#D1F5EF] rounded-3xl p-10 border border-primary/10">
-          <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-6">
-            <span className="material-symbols-outlined text-primary text-4xl">school</span>
-          </div>
-          <h2 className="text-2xl font-bold text-zinc-900 mb-4">Certified Handlers</h2>
-          <p className="text-zinc-700 leading-relaxed mb-8">
-            Every SafePaws agent undergoes 200+ hours of behavioral training and canine first-aid certification.
-          </p>
-          <ul className="space-y-4 text-zinc-700 text-sm">
-            <li className="flex items-center gap-3"><span className="material-symbols-outlined text-primary">check_circle</span> IPATA Certified</li>
-            <li className="flex items-center gap-3"><span className="material-symbols-outlined text-primary">check_circle</span> Fear-Free Handling</li>
-            <li className="flex items-center gap-3"><span className="material-symbols-outlined text-primary">check_circle</span> Crisis Management</li>
-          </ul>
-        </div>
-
-        {/* Pre-Travel Prep */}
-        <div className="md:col-span-2 bg-white rounded-3xl p-10 border border-zinc-100">
-          <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-8">Pre-Travel Prep Guide</h3>
-          
-          <div className="space-y-10">
-            <div className="flex gap-5">
-              <div className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold shrink-0">1</div>
-              <div>
-                <h4 className="font-semibold text-zinc-900">Hydration Strategy</h4>
-                <p className="text-zinc-600 text-sm mt-1">Increase water intake 48 hours prior. Avoid solid food 6 hours before departure to prevent motion sickness.</p>
-              </div>
-            </div>
-
-            <div className="flex gap-5">
-              <div className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold shrink-0">2</div>
-              <div>
-                <h4 className="font-semibold text-zinc-900">Familiarization</h4>
-                <p className="text-zinc-600 text-sm mt-1">Introduce the travel crate at home with favorite toys and blankets to create a &apossafe zone&apos; association.</p>
-              </div>
-            </div>
-
-            <div className="flex gap-5">
-              <div className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold shrink-0">3</div>
-              <div>
-                <h4 className="font-semibold text-zinc-900">Exercise Burn</h4>
-                <p className="text-zinc-600 text-sm mt-1">A long walk or vigorous play session before pickup helps ensure your pet rests during the journey.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-12 p-5 bg-red-50 border-l-4 border-red-500 rounded-r-xl">
-            <p className="text-red-600 text-sm font-medium flex items-start gap-2">
-              <span className="material-symbols-outlined">warning</span>
-              NEVER sedate your pet for travel unless explicitly ordered by a SafePaws veterinary partner or your Vet .
-            </p>
-          </div>
-        </div>
-
-        {/* Documentation & Emergency */}
-        <div className="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6 text-zinc-800 ">
-          <div className="bg-white p-8 rounded-3xl border border-zinc-100">
-            <h3 className="text-2xl font-bold mb-6">Required Health Documents</h3>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center p-4 bg-zinc-50 rounded-2xl">
-                <span className="font-medium">Rabies Vaccination (valid 12 months)</span>
-                <span className="material-symbols-outlined text-primary">verified</span>
-              </div>
-              <div className="flex justify-between items-center p-4 bg-zinc-50 rounded-2xl">
-                <span className="font-medium">General Fitness Certificate</span>
-                <span className="material-symbols-outlined text-primary">verified</span>
-              </div>
-              <div className="flex justify-between items-center p-4 bg-zinc-50 rounded-2xl">
-                <span className="font-medium">State Veterinary Endorsement</span>
-                <span className="material-symbols-outlined text-primary">verified</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-zinc-900 text-white p-8 rounded-3xl">
-            <h3 className="text-2xl font-bold mb-4">Emergency Protocol</h3>
-            <p className="text-white/70 mb-8">
-              Our &apos;Red Alert&apos; system guarantees immediate veterinary intervention within 30 minutes anywhere in Nigeria.
-            </p>
-            <div className="space-y-4 text-sm">
-              <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-primary">emergency_share</span>
-                <span>24/7 Veterinary Hotline</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-primary">location_on</span>
-                <span>GPS-Linked Emergency Dispatch</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="mt-5 rounded-2xl bg-primary p-6 text-white">
+        <h3 className="text-xl font-bold">Documents and emergency contacts</h3>
+        <p className="mt-2 max-w-4xl text-sm leading-relaxed text-white/70">Before accepting a booking, ask the team which documents are needed for your pet and route. Share a reachable emergency contact and agree how the team should respond if your pet needs help during travel.</p>
       </div>
     </section>
-  );
+  )
 }
